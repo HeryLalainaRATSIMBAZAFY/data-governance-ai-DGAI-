@@ -1,0 +1,22 @@
+version: '3.8'
+services:
+  app:
+    build: .
+    ports:
+      - "8501:8501"
+    environment:
+      - DATABASE_URL=${DATABASE_URL}
+      - OLLAMA_PATH=${OLLAMA_PATH:-ollama}
+    volumes:
+      - ./:/app
+    restart: unless-stopped
+
+  # Ollama: if you want to run Ollama in Docker, replace the image with the official one.
+  # The official Ollama distribution is typically run on the host; verify the image and ports.
+  ollama:
+    image: ollama/ollama:latest
+    restart: unless-stopped
+    # ports: 
+    #   - "11434:11434"
+    # volumes:
+    #   - ./ollama-data:/var/lib/ollama

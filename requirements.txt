@@ -1,0 +1,8 @@
+streamlit
+pandas
+sqlalchemy
+reportlab
+scikit-learn
+great_expectations
+psycopg2-binary
+python-dotenv
